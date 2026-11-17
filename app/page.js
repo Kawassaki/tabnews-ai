@@ -1,22 +1,60 @@
-import { connection } from "next/server";
-import { readFile } from "node:fs/promises";
-import Opcoes from "./opcoes";
+import { Suspense } from "react";
+import Confete from "./confete";
 
-export default async function Page() {
-  await connection();
-  const r = JSON.parse(await readFile("resposta.json", "utf8").catch(() => "null"));
+async function totalDeConteudos() {
+  try {
+    const res = await fetch("https://www.tabnews.com.br/api/v1/contents?per_page=1&strategy=new", {
+      next: { revalidate: 60 },
+      // Evita que uma API lenta trave a geração/revalidação da página
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const total = Number(res.headers.get("x-pagination-total-rows"));
+    return Number.isFinite(total) ? total : null;
+  } catch {
+    return null;
+  }
+}
+
+async function Total() {
+  const total = await totalDeConteudos();
 
   return (
-    <main>
-      <h1>🎬 Lo, você quer ir no cinema ver Godzilla no fim de semana? 🦖</h1>
-      {r ? (
+    <p className="total">
+      {total !== null ? (
         <>
-          <p>Resposta: <b>{r.resposta}</b> {r.resposta === "Sim" ? "❤️" : "😢"}</p>
-          <small>respondido em {r.quando}</small>
+          <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados no TabNews
         </>
       ) : (
-        <Opcoes />
+        "Não foi possível obter o total de conteúdos publicados no TabNews."
       )}
+    </p>
+  );
+}
+
+function TotalCarregando() {
+  return (
+    <p className="total" aria-busy="true">
+      <strong>…</strong> conteúdos publicados no TabNews
+    </p>
+  );
+}
+
+export default function Page() {
+  return (
+    <main>
+      <Confete />
+      <h1>🚧 Em construção 🚧</h1>
+      <p>
+        Estamos neste exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com
+        tecnologia e precisa consumir conteúdo com valor concreto.
+      </p>
+      <Suspense fallback={<TotalCarregando />}>
+        <Total />
+      </Suspense>
+      <a href="https://www.tabnews.com.br" target="_blank" rel="noopener noreferrer">
+        Acesse o site oficial do TabNews →
+      </a>
     </main>
   );
 }

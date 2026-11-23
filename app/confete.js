@@ -12,7 +12,8 @@ export default function Confete() {
 
   useEffect(() => {
     if (terminou) return;
-    const atualizar = () => setTamanho({ width: window.innerWidth, height: window.innerHeight });
+    const atualizar = () =>
+      setTamanho({ width: window.innerWidth, height: window.innerHeight });
     atualizar();
     window.addEventListener("resize", atualizar, { passive: true });
     return () => window.removeEventListener("resize", atualizar);

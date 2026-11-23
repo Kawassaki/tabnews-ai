@@ -1,0 +1,7 @@
+# Skills de agentes mantidas por terceiros
+.agents/
+.claude/
+
+# Arquivos gerados
+package-lock.json
+skills-lock.json

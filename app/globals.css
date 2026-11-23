@@ -1,8 +1,45 @@
-body { font-family: system-ui, sans-serif; background: #111; color: #eee; display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; padding: 16px; box-sizing: border-box; }
-main { background: #1d1d1d; padding: 32px; border-radius: 16px; max-width: 520px; width: 100%; text-align: center; }
-h1 { font-size: 1.6rem; line-height: 1.4; margin-top: 0; }
-p { font-size: 1.1rem; line-height: 1.6; }
-.total { margin: 24px 0; color: #bbb; }
-.total strong { display: block; font-size: 2.4rem; color: #fff; }
-a { color: #58a6ff; text-decoration: none; }
-a:hover { text-decoration: underline; }
+body {
+  font-family: system-ui, sans-serif;
+  background: #111;
+  color: #eee;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+}
+main {
+  background: #1d1d1d;
+  padding: 32px;
+  border-radius: 16px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+}
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.4;
+  margin-top: 0;
+}
+p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.total {
+  margin: 24px 0;
+  color: #bbb;
+}
+.total strong {
+  display: block;
+  font-size: 2.4rem;
+  color: #fff;
+}
+a {
+  color: #58a6ff;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}

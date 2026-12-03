@@ -1,4 +1,4 @@
-import { Suspense, useId } from "react";
+import { Suspense } from "react";
 import Confete from "./confete";
 
 async function totalDeConteudos() {
@@ -20,11 +20,10 @@ async function totalDeConteudos() {
 }
 
 async function Total() {
-  const id = useId();
   const total = await totalDeConteudos();
 
   return (
-    <p id={id} className="total">
+    <p className="total">
       {total !== null ? (
         <>
           <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados
@@ -39,7 +38,7 @@ async function Total() {
 
 function TotalCarregando() {
   return (
-    <p className='total' aria-busy="true">
+    <p className="total" aria-busy="true">
       <strong>…</strong> conteúdos publicados no TabNews
     </p>
   );

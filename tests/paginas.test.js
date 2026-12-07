@@ -8,7 +8,8 @@ describe("Páginas", () => {
     const html = await res.text();
 
     expect(res.status).toBe(200);
-    expect(html).toContain("Em construção");
+    // Confere o título da página, e não o <title> da aba, que também tem o texto
+    expect(html).toMatch(/<h1[^>]*>[^<]*Em construção[^<]*<\/h1>/);
   });
 
   test("um endereço que não existe retorna 404", async () => {

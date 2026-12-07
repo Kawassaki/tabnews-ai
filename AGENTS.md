@@ -12,6 +12,7 @@ O `tabnews-ai` é uma implementação do https://tabnews.com.br feita com agente
 
 - `npm run dev`: servidor de desenvolvimento na porta 8000
 - `npm run build` / `npm start`: build e servidor de produção (porta 8000)
+- `npm test`: faz o build, sobe o servidor de produção na porta 8001, roda os testes com Vitest (`tests/`) e desliga o servidor no fim
 - `npm run lint`: verifica o código com ESLint
 - `npm run format`: formata os arquivos com Prettier
 - `npm run format:check`: verifica se os arquivos estão formatados com Prettier

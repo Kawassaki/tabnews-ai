@@ -21,4 +21,9 @@ describe("GET /api/v1/status", () => {
     // Só a conexão da própria consulta fica aberta
     expect(database.opened_connections).toBe(1);
   });
+
+  // Quebra proposital: teste sem expect, para o ESLint acusar no CI
+  test("responde em JSON", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
 });

@@ -19,6 +19,10 @@ async function esperarServidor(servidor, tentativas = 100) {
 }
 
 export default async function setup({ provide }) {
+  // O next start roda em modo produção e não lê o .env.development sozinho;
+  // o servidor herda essas variáveis e usa o banco local de verdade
+  process.loadEnvFile(".env.development");
+
   // detached cria um grupo de processos próprio, para desligar tudo no fim
   const servidor = spawn("npx", ["next", "start", "-p", PORT], {
     stdio: ["ignore", "inherit", "inherit"],

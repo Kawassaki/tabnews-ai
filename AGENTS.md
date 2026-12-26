@@ -7,6 +7,7 @@ O `tabnews-ai` é uma implementação do https://tabnews.com.br feita com agente
 ## Stack
 
 - Next.js (App Router), React, JavaScript (sem TypeScript)
+- Node.js 26: fixado em `engines.node` no `package.json` (o CI lê dali via `node-version-file`) e no `.nvmrc` (use `nvm use`)
 
 ## Comandos
 

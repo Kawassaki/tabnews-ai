@@ -35,4 +35,6 @@ O `tabnews-ai` é uma implementação do https://tabnews.com.br feita com agente
 - Lint com ESLint (`eslint.config.mjs`), seguindo a configuração oficial do Next.js (`eslint-config-next/core-web-vitals`), mais as regras recomendadas do `@vitest/eslint-plugin` nos arquivos `tests/**/*.test.js`. O `next lint` não existe mais no Next.js 16; use `npm run lint`.
 - Formatação com Prettier, usando as opções padrão (`.prettierrc` vazio). O `eslint-config-prettier` desliga as regras de estilo do ESLint para não conflitarem com o Prettier.
 - Antes de concluir uma alteração, rode `npm run format` e `npm run lint` e garanta que não há erros.
+- Siga o GitHub Flow: antes de começar qualquer alteração, atualize a `main` (`git switch main && git pull`) e crie uma branch a partir dela. Nunca faça commit direto na `main`; toda alteração entra por Pull Request.
+- Depois do merge do PR, apague a branch remota e a local (ex.: `git push origin --delete <branch>`, `git switch main && git pull` e `git branch -d <branch>`).
 - Hook de pre-commit com Husky (`.husky/pre-commit`) e lint-staged (config em `package.json`): roda `eslint --fix` e `prettier --write` nos arquivos em stage e bloqueia o commit se houver erro. Ele é instalado pelo script `prepare` no `npm install`.

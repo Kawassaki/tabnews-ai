@@ -1,4 +1,4 @@
-import { describe, expect, inject, test, vi } from "vitest";
+import { describe, expect, inject, test } from "vitest";
 
 const baseUrl = inject("baseUrl");
 
@@ -16,27 +16,5 @@ describe("Páginas", () => {
     const res = await fetch(`${baseUrl}/endereco-que-nao-existe`);
 
     expect(res.status).toBe(404);
-  });
-});
-
-// ERROS PROPOSITAIS para validar o CI (serão removidos antes do merge)
-const variavelNaoUsada = 42;
-
-describe("Erros propositais", () => {
-  test("usa um mock", async () => {
-    const fetchFalso = vi.fn();
-    vi.stubGlobal("fetch", fetchFalso);
-    vi.unstubAllGlobals();
-
-    const res = await fetch(`${baseUrl}/`);
-    expect(res.status).toBe(200);
-  });
-
-  test("tem um expect que nunca é executado", async () => {
-    const respostas = [];
-
-    respostas.forEach((res) => {
-      expect(res.status).toBe(200);
-    });
   });
 });
